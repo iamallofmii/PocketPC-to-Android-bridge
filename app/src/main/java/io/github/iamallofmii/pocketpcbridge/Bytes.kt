@@ -1,4 +1,4 @@
-package com.example.mypalprobe
+package io.github.iamallofmii.pocketpcbridge
 
 /** Little helpers for packing and unpacking protocol fields. Pure Kotlin, no Android. */
 object Bytes {

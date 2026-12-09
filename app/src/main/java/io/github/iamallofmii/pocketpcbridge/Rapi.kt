@@ -1,4 +1,4 @@
-package com.example.mypalprobe
+package io.github.iamallofmii.pocketpcbridge
 
 import java.io.IOException
 

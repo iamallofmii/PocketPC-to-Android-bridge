@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.mypalprobe"
+    namespace = "io.github.iamallofmii.pocketpcbridge"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.mypalprobe"
+        applicationId = "io.github.iamallofmii.pocketpcbridge"
         minSdk = 21
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.1"
+        versionCode = 14
+        versionName = "1.1.0"
     }
 
     buildTypes {

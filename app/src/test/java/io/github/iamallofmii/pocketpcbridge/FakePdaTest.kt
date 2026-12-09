@@ -1,4 +1,4 @@
-package com.example.mypalprobe
+package io.github.iamallofmii.pocketpcbridge
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

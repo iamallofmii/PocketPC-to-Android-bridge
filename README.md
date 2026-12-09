@@ -2,6 +2,8 @@
 
 Copy files between an Android phone and a Windows Mobile 5 Pocket PC over a USB cable — no Windows PC, no ActiveSync, no root.
 
+**[Download the APK from Releases](https://github.com/iamallofmii/PocketPC-to-Android-bridge/releases)**
+
 The app plays the part of the desktop: it speaks the PDA's USB networking (RNDIS), runs its own tiny TCP/IP stack, performs the ActiveSync connection handshake, and then uses RAPI (Remote API) to browse, upload, download, delete and install files on the device.
 
 Developed and tested against an **ASUS MyPal A696** (Windows Mobile 5, a.k.a. Windows CE 5.2). Other Windows Mobile 5/6 devices that connect to ActiveSync in RNDIS mode will probably work, but haven't been tried.
@@ -60,6 +62,10 @@ The connection sequence:
 
 The TCP implementation is deliberately small but complete enough for bulk transfer: MSS negotiation, segmentation, flow control against the PDA's window, multi-packet USB transfers, retransmission on timeout, and fast retransmit on duplicate ACKs.
 
+## Installing
+
+Download the APK from [Releases](https://github.com/iamallofmii/PocketPC-to-Android-bridge/releases) and open it on your phone (you'll need to allow installs from that source). Release APKs are currently debug-signed, which is fine for sideloading.
+
 ## Building
 
 Open the project in Android Studio, or from the command line:
@@ -82,7 +88,11 @@ The unit tests run the whole stack against a **simulated PDA** (`FakePdaTest.kt`
 
 The ActiveSync handshake and RAPI2 message formats were worked out with the help of the [SynCE](https://sourceforge.net/projects/synce/) project's reverse-engineering of Windows Mobile connectivity. No SynCE code is included; this is an independent implementation in Kotlin.
 
-Built with substantial AI assistance (Anthropic's Claude), and tested and debugged on real hardware.
+## How this was made
+
+The code was written with substantial AI assistance (Anthropic's Claude).
+
+All testing and debugging on real hardware was done by a human. Every build was installed and run against a real ASUS MyPal A696, and every hardware problem (from the first USB descriptor dump to the stuck-ActiveSync states that need a soft reset) was found, reproduced, logged, and verified as fixed by hand, over more than a dozen test-and-fix rounds. The code changes that fixed those problems were made with AI assistance, working from the human tester's logs. The automated simulated-PDA tests were also written with AI assistance.
 
 ## License
 

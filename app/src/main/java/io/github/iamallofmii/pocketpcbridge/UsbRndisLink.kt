@@ -1,4 +1,4 @@
-package com.example.mypalprobe
+package io.github.iamallofmii.pocketpcbridge
 
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice

@@ -4,7 +4,7 @@
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
 
     <application
-        android:label="MyPal Bridge"
+        android:label="PocketPC Bridge"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity

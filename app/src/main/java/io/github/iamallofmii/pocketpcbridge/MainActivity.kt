@@ -1,4 +1,4 @@
-package com.example.mypalprobe
+package io.github.iamallofmii.pocketpcbridge
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -40,7 +40,7 @@ import java.util.concurrent.Executors
 class MainActivity : Activity() {
 
     companion object {
-        private const val ACTION_PERMISSION = "com.example.mypalprobe.USB_PERMISSION"
+        private const val ACTION_PERMISSION = "io.github.iamallofmii.pocketpcbridge.USB_PERMISSION"
         private const val ASUS_VID = 0x0B05
         private const val REQ_PICK = 42
         private const val REQ_SAVE = 43
@@ -161,7 +161,7 @@ class MainActivity : Activity() {
 
     private fun buildUi() {
         val title = TextView(this).apply {
-            text = "MyPal Bridge"
+            text = "PocketPC Bridge"
             textSize = 22f
             setTypeface(typeface, Typeface.BOLD)
             setPadding(24, 16, 24, 0)
@@ -305,12 +305,12 @@ class MainActivity : Activity() {
 
     private fun shareLog() {
         try {
-            val f = File(getExternalFilesDir(null) ?: filesDir, "mypal-bridge-log.txt")
+            val f = File(getExternalFilesDir(null) ?: filesDir, "pocketpc-bridge-log.txt")
             f.writeText(logBuf.toString())
         } catch (_: Exception) {}
         startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "MyPal Bridge log")
+            putExtra(Intent.EXTRA_SUBJECT, "PocketPC Bridge log")
             putExtra(Intent.EXTRA_TEXT, logBuf.toString())
         }, "Share log"))
     }
