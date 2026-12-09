@@ -349,7 +349,7 @@ class MainActivity : Activity() {
                 runOnUiThread {
                     connecting = false
                     if (session !== s) return@runOnUiThread
-                    setStatus("Connected to ${info.name} (${info.model.replace("Asus CANNES", "ASUS MyPal A696")}, Windows Mobile ${if (info.osMajor == 5) "5" else "${info.osMajor}.${info.osMinor}"})")
+                    setStatus("Connected to ${info.name} (${info.model.replace("Asus CANNES", "ASUS MyPal A696")}, ${windowsMobileName(info.osMajor, info.osMinor)})")
                     updateButtons()
                     refresh()
                 }
@@ -921,6 +921,14 @@ class MainActivity : Activity() {
     }
 
     // ---- Helpers ----------------------------------------------------------------------------
+
+    /** Windows Mobile's marketing name from the Windows CE version the device reports. */
+    private fun windowsMobileName(major: Int, minor: Int): String = when {
+        major == 4 && minor >= 20 -> "Windows Mobile 2003 (CE $major.$minor)"
+        major == 5 && minor <= 1 -> "Windows Mobile 5 (CE $major.$minor)"
+        major == 5 && minor == 2 -> "Windows Mobile 6.x (CE 5.2)"
+        else -> "Windows CE $major.$minor"
+    }
 
     private fun sanitise(name: String): String =
         name.replace(Regex("[\\\\/:*?\"<>|\\x00-\\x1F]"), "_").trim().trimEnd('.').take(200)

@@ -2,13 +2,13 @@
 
 > **How this was made:** The code was written with substantial AI assistance (Anthropic's Claude). All testing and debugging on real hardware was done by a human: every build was installed and run against a real ASUS MyPal A696, and every hardware problem (from the first USB descriptor dump to the stuck-ActiveSync states that need a soft reset) was found, reproduced, logged, and verified as fixed by hand, over more than a dozen test-and-fix rounds. The code changes that fixed those problems were made with AI assistance, working from the human tester's logs. The automated simulated-PDA tests were also written with AI assistance.
 
-Copy files between an Android phone and a Windows Mobile 5 Pocket PC over a USB cable — no Windows PC, no ActiveSync, no root.
+Copy files between an Android phone and a Windows Mobile Pocket PC over a USB cable — no Windows PC, no ActiveSync, no root.
 
 **[Download the APK from Releases](https://github.com/iamallofmii/PocketPC-to-Android-bridge/releases)**
 
 The app plays the part of the desktop: it speaks the PDA's USB networking (RNDIS), runs its own tiny TCP/IP stack, performs the ActiveSync connection handshake, and then uses RAPI (Remote API) to browse, upload, download, delete and install files on the device.
 
-Developed and tested against an **ASUS MyPal A696** (Windows Mobile 5, a.k.a. Windows CE 5.2). Other Windows Mobile 5/6 devices that connect to ActiveSync in RNDIS mode will probably work, but haven't been tried.
+Developed and tested against an **ASUS MyPal A696** running **Windows Mobile 6 Classic** (Windows CE 5.2). Other Windows Mobile 5, 6, 6.1 and 6.5 devices that connect to ActiveSync in RNDIS mode will probably work, but haven't been tried.
 
 ## Features
 
