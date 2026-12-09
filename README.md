@@ -1,5 +1,7 @@
 # PocketPC-to-Android Bridge
 
+> **How this was made:** The code was written with substantial AI assistance (Anthropic's Claude). All testing and debugging on real hardware was done by a human: every build was installed and run against a real ASUS MyPal A696, and every hardware problem (from the first USB descriptor dump to the stuck-ActiveSync states that need a soft reset) was found, reproduced, logged, and verified as fixed by hand, over more than a dozen test-and-fix rounds. The code changes that fixed those problems were made with AI assistance, working from the human tester's logs. The automated simulated-PDA tests were also written with AI assistance.
+
 Copy files between an Android phone and a Windows Mobile 5 Pocket PC over a USB cable — no Windows PC, no ActiveSync, no root.
 
 **[Download the APK from Releases](https://github.com/iamallofmii/PocketPC-to-Android-bridge/releases)**
@@ -87,12 +89,6 @@ The unit tests run the whole stack against a **simulated PDA** (`FakePdaTest.kt`
 ## Credits
 
 The ActiveSync handshake and RAPI2 message formats were worked out with the help of the [SynCE](https://sourceforge.net/projects/synce/) project's reverse-engineering of Windows Mobile connectivity. No SynCE code is included; this is an independent implementation in Kotlin.
-
-## How this was made
-
-The code was written with substantial AI assistance (Anthropic's Claude).
-
-All testing and debugging on real hardware was done by a human. Every build was installed and run against a real ASUS MyPal A696, and every hardware problem (from the first USB descriptor dump to the stuck-ActiveSync states that need a soft reset) was found, reproduced, logged, and verified as fixed by hand, over more than a dozen test-and-fix rounds. The code changes that fixed those problems were made with AI assistance, working from the human tester's logs. The automated simulated-PDA tests were also written with AI assistance.
 
 ## License
 
